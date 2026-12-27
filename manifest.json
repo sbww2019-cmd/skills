@@ -1,0 +1,810 @@
+{
+  "schema": "deyao.skills.catalog/v1",
+  "repository": "https://github.com/sbww2019-cmd/skills",
+  "updated_at": "2026-12-27T23:29:49+08:00",
+  "notice": "本仓库所有商业 Skill 均采用 PCS1 (AES-256-GCM) 加密封包，仅支持由 DeYao 桌面端安全解密加载识别，不包含任何明文规则正文。",
+  "count": 10,
+  "skills": [
+    {
+      "id": "skill-commercial-video-studio",
+      "name": "OPC 商业视频产能总控分流 Skill（Switch）",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "标准 Skill V2 流程：T1 盘点切镜与多视图（可从 T2/T3 直达跳过前步）→ T2 按档位分流执行（仅小步局部回流）→ T3 终检超分与 4 文件交付。",
+      "triggers": [
+        "开始",
+        "复刻",
+        "爆款",
+        "替换",
+        "换商品",
+        "换鞋",
+        "换人",
+        "多人同装",
+        "超分",
+        "交付",
+        "打包"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "素材盘点、纯 CPU 关键帧诊断与反问定档",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "ws_list_files",
+            "run_bash",
+            "canvas_draw",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "按所选档位差异化编译与出片（支持跳过 T1 直接进入）",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "inspect_frames",
+            "ws_read_file",
+            "ws_write_file",
+            "generate_video",
+            "run_bash"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "达标视频 99 RTX 超分与甲方 4 文件交付（支持跳过 T1/T2 直达超分交付）",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "run_bash",
+            "ws_list_files"
+          ]
+        }
+      ],
+      "required_tools": [
+        "ws_list_files",
+        "run_bash",
+        "canvas_draw",
+        "inquiry_user",
+        "inspect_frames",
+        "ws_read_file",
+        "ws_write_file",
+        "generate_video"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/commercial_video_studio.pcs",
+      "bytes": 4776,
+      "sha256": "1924cc89df16df7f2f29d5665991f43e377b897a4350eb0d2bf1b807c87554bb"
+    },
+    {
+      "id": "skill-account-positioning",
+      "name": "账号定位、对标二分法与30天变现路径架构师",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "全行业通用的短视频账号顶层定位与对标破局 Skill：T1盘点底牌＋调用 benchmark_account 抓取对标抖音/短视频账号数据、用户评论与最近N天最爆Top K视频批量拉片 → T2「二分法」拆解对标账号瓶颈×我的无瓶颈超车矩阵＋直接卖货/IP接商单/双轨路径抉择 → T3商业定位6问×精准人群切片×三差护城河＋毒舌定位审校 → T4落盘1个月（30天）完整作战方案（含1~2周没起来强制熔断换赛道预案），无缝串联资产定妆与商业小剧场出片。",
+      "triggers": [
+        "找定位",
+        "账号定位",
+        "起号定位",
+        "目标人群",
+        "直接卖货",
+        "接商单",
+        "IP打造",
+        "变现路径",
+        "做账号",
+        "起号方案",
+        "商业定位",
+        "人设定位",
+        "找对标",
+        "对标账号",
+        "对标分析",
+        "二分法",
+        "换赛道",
+        "一个月方案"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "盘点底牌 ＋ 对标账号抓取、Top 爆款拉片与评论分析",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "update_plan",
+            "ws_list_files",
+            "ws_read_file",
+            "world_preset_manage",
+            "benchmark_account",
+            "inspect_frames",
+            "canvas_draw",
+            "inquiry_user"
+          ],
+          "call_skills": [
+            "skill-chanmama-connector"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "「二分法」对标瓶颈拆解 × 商业路径抉择（人工拍板卡点 ①）",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "canvas_draw",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "精准目标人群画像 × 商业 6 问 × 毒舌定位审校（卡点 ②）",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "canvas_draw",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "1 个月（30 天）完整作战方案 ＋ 第 1~2 周熔断换赛道预案",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "render_show_view",
+            "canvas_draw"
+          ],
+          "call_skills": [
+            "skill-world-asset-studio",
+            "skill-ecommerce-viral"
+          ]
+        }
+      ],
+      "required_tools": [
+        "update_plan",
+        "ws_list_files",
+        "ws_read_file",
+        "world_preset_manage",
+        "benchmark_account",
+        "inspect_frames",
+        "canvas_draw",
+        "inquiry_user",
+        "ws_write_file",
+        "render_show_view"
+      ],
+      "called_skills": [
+        "skill-chanmama-connector",
+        "skill-world-asset-studio",
+        "skill-ecommerce-viral"
+      ],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_account_positioning.pcs",
+      "bytes": 18987,
+      "sha256": "1ad7c4b1527e097db1ffc0f59c059cddf51e05cefa807da1fb303aa482712878"
+    },
+    {
+      "id": "skill-chanmama-connector",
+      "name": "蝉妈妈连接器与目录数据智能解析专家",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "自适应解析任意目录结构的蝉妈妈导出数据（Excel/CSV/JSON/评论/视频）或合规 API 连接器：T1全自动测绘目录结构与字段语义映射 → T2双通道采集（本地导出包 / 合规数据接口）→ T3自动化聚合账号基本盘、近N天最爆Top K作品、带货GMV与评论痛点并联动 benchmark_account 批量拉片 → T4输出标准情报包无缝交接账号定位与二分法破局。",
+      "triggers": [
+        "蝉妈妈",
+        "chanmama",
+        "蝉妈妈连接器",
+        "蝉妈妈数据",
+        "分析目录数据",
+        "达人数据",
+        "带货榜单",
+        "导出表格分析",
+        "分析对标目录",
+        "抖音数据表"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "目录结构自适应测绘与字段语义自动识别",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "update_plan",
+            "ws_list_files",
+            "run_bash",
+            "ws_write_file"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "蝉妈妈连接器双通道数据接入（本地目录优先 × 合规 API 增强）",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "fetch_url_doc",
+            "ws_read_file",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "多表自动化清洗聚合 ＋ 联动 `benchmark_account` 批量拉片",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "run_bash",
+            "ws_read_file",
+            "ws_write_file",
+            "benchmark_account",
+            "inspect_frames"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "交付商业情报总图并无缝接力「二分法定位 × 30 天作战方案」",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_read_file",
+            "render_show_view",
+            "canvas_draw"
+          ],
+          "call_skills": [
+            "skill-account-positioning"
+          ]
+        }
+      ],
+      "required_tools": [
+        "update_plan",
+        "ws_list_files",
+        "run_bash",
+        "ws_write_file",
+        "fetch_url_doc",
+        "ws_read_file",
+        "inquiry_user",
+        "benchmark_account",
+        "inspect_frames",
+        "render_show_view",
+        "canvas_draw"
+      ],
+      "called_skills": [
+        "skill-account-positioning"
+      ],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_chanmama_connector.pcs",
+      "bytes": 11900,
+      "sha256": "1eeb660b90115d106fc5a53138350d9d0e087493a5e5815b0a2d249d0b54b784"
+    },
+    {
+      "id": "skill-create-skill",
+      "name": "创建标准 Skill 流程（create_skill）",
+      "category": "meta",
+      "protocol": "project-c.skill/v2",
+      "summary": "按 Skill V2 标准化协议引导并创建可落盘的新 Skill：支持大步骤 T1/T2/T3、allow_entry 跳过入口、小步回流、Tool/MCP 声明、子 Skill 调用与依赖巡检。",
+      "triggers": [
+        "创建skill",
+        "新建skill",
+        "写一个skill",
+        "create_skill",
+        "做个流程",
+        "编排skill"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "收集流程目标与边界确认",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "skill_protocol",
+            "list_skills",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "按 V2 协议编排大步骤、小步骤与红线校验",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "skill_protocol",
+            "list_skills"
+          ],
+          "call_skills": [
+            "skill-create-tool"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "落盘注册并挂载到画布 Skill 节点",
+          "allow_entry": false,
+          "step_count": 1,
+          "tools": [
+            "create_skill",
+            "canvas_draw"
+          ]
+        }
+      ],
+      "required_tools": [
+        "skill_protocol",
+        "list_skills",
+        "inquiry_user",
+        "create_skill",
+        "canvas_draw"
+      ],
+      "called_skills": [
+        "skill-create-tool"
+      ],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_create_skill.pcs",
+      "bytes": 3771,
+      "sha256": "b692eebb58be7244d5605fa41ab1f12f91b95d4d0aef0c509690ecf424742978"
+    },
+    {
+      "id": "skill-create-tool",
+      "name": "创建标准 Tool 与 MCP 说明流程（create_tool）",
+      "category": "meta",
+      "protocol": "project-c.skill/v2",
+      "summary": "创建并注册新的原子或组合 Tool（支持 Tool 调用 Tool、本地/HTTP 图标 icon 配置及独立 MCP 详细使用说明书），落盘后立即可被 Skill 装配与巡检。",
+      "triggers": [
+        "创建tool",
+        "新建tool",
+        "加一个工具",
+        "create_tool",
+        "写个tool",
+        "新建mcp"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "定义 Tool 能力、图标与子 Tool 编排",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "list_skills",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "编写 MCP 详细说明书与入参契约",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "create_tool"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "注册生效并验证装配就绪",
+          "allow_entry": false,
+          "step_count": 1,
+          "tools": [
+            "list_skills"
+          ]
+        }
+      ],
+      "required_tools": [
+        "list_skills",
+        "inquiry_user",
+        "create_tool"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_create_tool.pcs",
+      "bytes": 2729,
+      "sha256": "12f8ce21dfb758ffbc11e546dcd2c8a2c706aa2dd27f73f258bb2b0a8236b855"
+    },
+    {
+      "id": "skill-ecommerce-viral",
+      "name": "商业小剧场（2D动画｜3D动画｜真人）与爆款拉片工坊",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "全品类通用的200分商业带货小剧场（2D动画｜3D动画｜真人）与爆款拉片工坊：T1商业定位6问×四层价值×四知感知定锚与拉片沉淀 → T2砸碎旧广告套路、输出3套高概念正交创意PK（快速抓人＋怼脸强情绪引导＋价格重塑） → T3严格按《标准短剧剧本格式规范》产出纯净剧本＋五方毒舌审片法庭（前3秒炸点/弃坑点/弹幕感去AI味/全类目违禁词/硬逻辑/剪辑建议） → T4无缝接力剧本转分镜、R1~R4精修与画布交付。",
+      "triggers": [
+        "带货",
+        "视频带货",
+        "拉片",
+        "爆款分析",
+        "拆片",
+        "商业小剧场",
+        "2D动画带货",
+        "3D动画带货",
+        "真人小剧场",
+        "动画小剧场",
+        "带货小剧场",
+        "喜剧带货",
+        "种草短片",
+        "挂车",
+        "复刻带货",
+        "违禁词",
+        "抖音脚本",
+        "去AI味",
+        "带货剧本"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "入口分流、爆款拉片沉淀与「人群 × 品类 × 介质」定调",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "update_plan",
+            "ws_list_files",
+            "ws_read_file",
+            "world_preset_manage",
+            "run_bash",
+            "inspect_frames",
+            "ws_write_file",
+            "canvas_draw"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "3 套 200 分高概念正交创意 PK（人工挑单卡点 ①）",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_write_file",
+            "canvas_draw",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "标准短剧剧本创作 ＋ 五方毒舌审片法庭（商业生死线卡点 ②）",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "canvas_draw",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "无缝接力分镜编译（R1~R4 精修）＋ 多情绪配音与画布交付",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "world_preset_manage",
+            "generate_audio",
+            "generate_image",
+            "generate_video",
+            "run_bash",
+            "inspect_frames",
+            "canvas_draw"
+          ],
+          "call_skills": [
+            "skill-script-to-storyboard"
+          ]
+        }
+      ],
+      "required_tools": [
+        "update_plan",
+        "ws_list_files",
+        "ws_read_file",
+        "world_preset_manage",
+        "run_bash",
+        "inspect_frames",
+        "ws_write_file",
+        "canvas_draw",
+        "inquiry_user",
+        "generate_audio",
+        "generate_image",
+        "generate_video"
+      ],
+      "called_skills": [
+        "skill-script-to-storyboard"
+      ],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_ecommerce_viral.pcs",
+      "bytes": 36759,
+      "sha256": "a82d71cf04a122edb6d4baf99d1eb609efa5d763d0d5841fdd4e8430e8947488"
+    },
+    {
+      "id": "skill-model-onboarding",
+      "name": "模型渠道自动录入与插件适配专家",
+      "category": "开发",
+      "protocol": "project-c.skill/v2",
+      "summary": "根据用户提供的 API 文档网址、curl 或参数说明，自动抓取真实文档、按 deyao-adapter/v1 规范编写 ESM 插件脚本、跑通语法与连通性校验并一键录入模型渠道（文本/图片/视频/音频全支持）。",
+      "triggers": [
+        "录入模型",
+        "接入模型",
+        "模型录入",
+        "新增渠道",
+        "接入API",
+        "写模型插件",
+        "适配模型",
+        "模型文档",
+        "slzg",
+        "grsai",
+        "可灵",
+        "即梦",
+        "tts接入"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "盘点现有渠道与读取真实文档",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "list_model_channels",
+            "fetch_url_doc"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "设计模型清单与编写 `deyao-adapter/v1` 插件脚本",
+          "allow_entry": false,
+          "step_count": 1
+        },
+        {
+          "id": "T3",
+          "title": "录入模型并跑通脚本校验与连通测试",
+          "allow_entry": false,
+          "step_count": 1,
+          "tools": [
+            "register_model_channel"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "简洁交付汇报",
+          "allow_entry": false,
+          "step_count": 1
+        }
+      ],
+      "required_tools": [
+        "list_model_channels",
+        "fetch_url_doc",
+        "register_model_channel"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_model_onboarding.pcs",
+      "bytes": 11400,
+      "sha256": "dab8ec2d174c86828f18d414e7ab8e975fa6647956b0a723a9dc800b3aa49dfc"
+    },
+    {
+      "id": "skill-script-to-storyboard",
+      "name": "影视短剧剧本转 Seedance 2.5 专业分镜导演套件",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "工业级短剧/影视剧本转 Seedance 2.5 全流程分镜导演套件：T1 资产五维建档与多服装确认＋空间平面图＋三戏眼PK＋前置剧本打磨（删废镜/微表演/8档焦距4档光圈双项方位色温/配音五要素控时） → T2 场景精拍（20组动态布光×实测奇巧机位×3A双视角打斗/喜剧小剧场路由） → T3 四步正交精修（R1物理与实测手感＋句级柔性过滤→R2导演用光去废→R3整集视听闭环→R4独立标杆法官98分闸门回打） → T4 语义断点分组、Seedance 2.5 黄金七段式出片与画布联动。",
+      "triggers": [
+        "剧本转分镜",
+        "转分镜",
+        "分镜提示词",
+        "短剧分镜",
+        "分镜脚本",
+        "Seedance分镜",
+        "seedance2.5",
+        "分镜导演",
+        "拆镜",
+        "剧本分镜",
+        "剧本打磨",
+        "剧本质检"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "资产五维建档、空间平面图、三戏眼 PK 与前置剧本打磨",
+          "allow_entry": true,
+          "step_count": 3,
+          "tools": [
+            "update_plan",
+            "ws_list_files",
+            "ws_read_file",
+            "inspect_frames",
+            "inquiry_user",
+            "ws_write_file"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "场景导演 × 摄影指导精拍与专项模式路由",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "四步正交多专家后置精修（R1 → R2 → R3 → R4 · 零互相打架 · 定向回打）",
+          "allow_entry": true,
+          "step_count": 4,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "语义断点分组、Seedance 2.5 黄金七段式出片与画布联动",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file",
+            "update_plan",
+            "render_show_view",
+            "canvas_draw"
+          ]
+        }
+      ],
+      "required_tools": [
+        "update_plan",
+        "ws_list_files",
+        "ws_read_file",
+        "inspect_frames",
+        "inquiry_user",
+        "ws_write_file",
+        "render_show_view",
+        "canvas_draw"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_script_to_storyboard.pcs",
+      "bytes": 61146,
+      "sha256": "6681423eca440575cfeceaf44dc5e2d082aeb3a3fa26ab960c782aa67f677ea6"
+    },
+    {
+      "id": "skill-world-asset-studio",
+      "name": "世界资产设计与生成总监套件（角色 / 场景 / 道具 / 音色）",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "移植自工业级短剧美术资产体系：T1 盘点剧本与现有世界资产预设并定画风 → T2 按角色三格空手/场景双重空景与空间路由/道具单体禁人手/音色封面四大铁律编译规范提示词 → T3 确认卡片与画布归组 → T4 写入世界资产预设库并验图交付。",
+      "triggers": [
+        "世界资产",
+        "资产生成",
+        "角色设定图",
+        "角色三视图",
+        "三视图",
+        "场景空景",
+        "场景概念图",
+        "道具设定图",
+        "音色预设",
+        "资产总监",
+        "生成角色",
+        "生成场景",
+        "生成道具",
+        "提取资产"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "盘点现有资产预设、剧本提取与画风定调",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "update_plan",
+            "world_preset_manage",
+            "ws_list_files",
+            "ws_read_file",
+            "inquiry_user"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "四大世界资产规范提示词编译与红线清洗",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "ws_read_file",
+            "ws_write_file"
+          ]
+        },
+        {
+          "id": "T3",
+          "title": "资产清单确认卡片与无限画布分组同步",
+          "allow_entry": true,
+          "step_count": 1,
+          "tools": [
+            "inquiry_user",
+            "canvas_draw",
+            "render_show_view"
+          ]
+        },
+        {
+          "id": "T4",
+          "title": "回填世界资产预设库与成图质检交付",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "generate_image",
+            "generate_audio",
+            "world_preset_manage",
+            "ws_read_file",
+            "inspect_frames",
+            "update_plan",
+            "render_show_view"
+          ]
+        }
+      ],
+      "required_tools": [
+        "update_plan",
+        "world_preset_manage",
+        "ws_list_files",
+        "ws_read_file",
+        "inquiry_user",
+        "ws_write_file",
+        "canvas_draw",
+        "render_show_view",
+        "generate_image",
+        "generate_audio",
+        "inspect_frames"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_world_asset_studio.pcs",
+      "bytes": 19321,
+      "sha256": "8eefd6504de328f63d1fc8973994812be9c7bae69419508bbfd6ff6a8b6bdd32"
+    },
+    {
+      "id": "skill-world-language-engine",
+      "name": "世界语言引擎（Agent 沟通与群聊反应调度）",
+      "category": "engine",
+      "protocol": "project-c.skill/v2",
+      "summary": "用户与 Agent 交流及群聊协作的底层语言引擎：分析每个 Agent 员工的性格、语言、工作模式与挂载 Skill，决策谁应回应、如何回应以及呈现哪种 show_view 视图。",
+      "triggers": [
+        "群聊",
+        "讨论",
+        "大家怎么看",
+        "世界语言引擎",
+        "让团队",
+        "一起评估",
+        "agent"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "分析对话语境与在场 Agent 员工画像",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "list_skills"
+          ]
+        },
+        {
+          "id": "T2",
+          "title": "驱动 Agent 按人设反应并输出规范视图",
+          "allow_entry": true,
+          "step_count": 2,
+          "tools": [
+            "render_show_view",
+            "inquiry_user"
+          ]
+        }
+      ],
+      "required_tools": [
+        "list_skills",
+        "render_show_view",
+        "inquiry_user"
+      ],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_world_language_engine.pcs",
+      "bytes": 3246,
+      "sha256": "97d65bf47941acf35efe505634939f0c825231242153fbadb634c9cf5e4eb1bb"
+    }
+  ]
+}
