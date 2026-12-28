@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v1",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-28T15:56:12+08:00",
+  "updated_at": "2026-12-28T18:52:05+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1 (AES-256-GCM) 加密封包，仅支持由 DeYao 桌面端安全解密加载识别，不包含任何明文规则正文。",
   "count": 10,
   "skills": [
@@ -76,7 +76,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/commercial_video_studio.pcs",
       "bytes": 5611,
-      "sha256": "ef4bd141394f881d56eed0c89a13025b311270779218c7c507f036edc1dd30df"
+      "sha256": "e6990329e8159c4d1f4c2840d951bf56c3485663ae2036302074794e1cf070c5"
     },
     {
       "id": "skill-account-positioning",
@@ -186,7 +186,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
       "bytes": 20811,
-      "sha256": "36909dcf409442972ae7406772798e00b460af7222a693621a269a6fd98c0128"
+      "sha256": "918ea0f82a9b409397e0e5a2e7710add22b8361c1fd252524bc1554b4f9dbf0c"
     },
     {
       "id": "skill-chanmama-connector",
@@ -280,7 +280,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_chanmama_connector.pcs",
       "bytes": 12698,
-      "sha256": "c778a20fd856cc8a8be8fc73a2b51b0838019eed57e6d8ed0a1490630413bcf6"
+      "sha256": "86bda16aedb79a6f7ebcf120d2074b87ba49094c0489849528d10f7dd1857720"
     },
     {
       "id": "skill-create-skill",
@@ -347,7 +347,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_skill.pcs",
       "bytes": 4526,
-      "sha256": "9c4b2ef27f507d458426d2301f36a6873dbcd3ac9f74075b1c2ed2703895cfc7"
+      "sha256": "69c2a4efdae5d7185df1496026686e13e52c4290146b03ac742e202eab49047a"
     },
     {
       "id": "skill-create-tool",
@@ -405,7 +405,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_tool.pcs",
       "bytes": 3581,
-      "sha256": "73bca1bfa4c2f764e4ff14d1e98c248d7a4fed96d5888f6adb27596486ce76aa"
+      "sha256": "e65b7e517b513de5d2a159a44dfb25bada7abf5cd85c0472de1b33efc73caeb3"
     },
     {
       "id": "skill-ecommerce-viral",
@@ -520,7 +520,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
       "bytes": 43363,
-      "sha256": "41f9781bb00e66c0409b6bf8b70511c56106fd48acd6ecbb5a83f91559486f71"
+      "sha256": "cb5c1e930d85c4a9cbbca8a6cc8bf71dc67ffc5fbb5d15f371c6f68bb01129c9"
     },
     {
       "id": "skill-model-onboarding",
@@ -537,6 +537,9 @@
         "写模型插件",
         "适配模型",
         "模型文档",
+        "自定义清晰度",
+        "修改清晰度",
+        "更新模型参数",
         "slzg",
         "grsai",
         "可灵",
@@ -585,8 +588,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
-      "bytes": 11400,
-      "sha256": "f7366d87a30ce97097f21eeb51b3a3518c5c9b969fbc271819a88eb8bed74342"
+      "bytes": 12396,
+      "sha256": "8d20c1231aecb512bcb4992f0a3530da8271325a0101b2cf99f90e88264e39d4"
     },
     {
       "id": "skill-script-to-storyboard",
@@ -672,7 +675,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
       "bytes": 61146,
-      "sha256": "573e39b8671d56b76a2850afdb630c2f0275eecb8cd055e24c3ca82325a329b8"
+      "sha256": "d05184db2827ddf75f5c2dab1005d5b8295ccb437946590f6f8408db164daac2"
     },
     {
       "id": "skill-world-asset-studio",
@@ -774,7 +777,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_asset_studio.pcs",
       "bytes": 26501,
-      "sha256": "af7be82780d6c13d029dbbe64752fc6bd244027d73a28c58c4fa9d7971389efc"
+      "sha256": "579f9d58459671cb25c431bc9ba53559bd34893eccb597c7ceb72ae33403f8c8"
     },
     {
       "id": "skill-world-language-engine",
@@ -822,7 +825,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
-      "sha256": "2ad1c3b595e30c61128891877b9b5e857b392955edf1c2e71a3fa3d8dc4312a1"
+      "sha256": "49c7e05bfffb3aaaa8609dd878332efaf012c830abcfab34e83cb280eb53e48f"
     }
   ]
 }
