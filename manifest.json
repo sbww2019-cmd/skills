@@ -1,28 +1,28 @@
 {
   "schema": "deyao.skills.catalog/v1",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-28T12:22:39+08:00",
+  "updated_at": "2026-12-28T15:56:12+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1 (AES-256-GCM) 加密封包，仅支持由 DeYao 桌面端安全解密加载识别，不包含任何明文规则正文。",
   "count": 10,
   "skills": [
     {
       "id": "skill-commercial-video-studio",
-      "name": "OPC 商业视频产能总控分流 Skill（Switch）",
+      "name": "商业成片1:1复刻与换品替换（换衣｜换鞋｜换商品）",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "标准 Skill V2 流程：T1 盘点切镜与多视图（可从 T2/T3 直达跳过前步）→ T2 按档位分流执行（仅小步局部回流）→ T3 终检超分与 4 文件交付。",
+      "summary": "仅用于「已有参考成片」的1:1复刻与定向替换（换衣/换鞋/换商品/换人/多人同装/超分4文件交付）；若用户要从零策划商业广告或带货小剧场剧本，请直接交由 skill-ecommerce-viral 处理。",
       "triggers": [
-        "开始",
-        "复刻",
-        "爆款",
-        "替换",
+        "1:1复刻",
+        "视频复刻",
+        "成片复刻",
+        "定向替换",
         "换商品",
         "换鞋",
+        "换衣",
         "换人",
         "多人同装",
         "超分",
-        "交付",
-        "打包"
+        "4文件交付"
       ],
       "stages": [
         {
@@ -75,8 +75,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/commercial_video_studio.pcs",
-      "bytes": 4776,
-      "sha256": "22af2164ebbcdbbc47608f5f2ee35ccc1ea82820610f3a824bd1cd250c86696b"
+      "bytes": 5611,
+      "sha256": "ef4bd141394f881d56eed0c89a13025b311270779218c7c507f036edc1dd30df"
     },
     {
       "id": "skill-account-positioning",
@@ -186,7 +186,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
       "bytes": 20811,
-      "sha256": "a37118a905a92deaf6cdc9d8dd7b2f8cef5b9ddac7d1cb1e19442a1d43add7f5"
+      "sha256": "36909dcf409442972ae7406772798e00b460af7222a693621a269a6fd98c0128"
     },
     {
       "id": "skill-chanmama-connector",
@@ -280,7 +280,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_chanmama_connector.pcs",
       "bytes": 12698,
-      "sha256": "71e79eeaa59a5c15d03bb6061d36e82343f67bdd20c9b5e60b1d6e92b2d22270"
+      "sha256": "c778a20fd856cc8a8be8fc73a2b51b0838019eed57e6d8ed0a1490630413bcf6"
     },
     {
       "id": "skill-create-skill",
@@ -323,10 +323,11 @@
         },
         {
           "id": "T3",
-          "title": "落盘注册并挂载到画布 Skill 节点",
+          "title": "用户确认后正式落盘注册并挂载到画布（严禁跳过确认直接入库）",
           "allow_entry": false,
           "step_count": 1,
           "tools": [
+            "inquiry_user",
             "create_skill",
             "canvas_draw"
           ]
@@ -345,8 +346,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_skill.pcs",
-      "bytes": 3771,
-      "sha256": "b91c31c0e6dbbb11466c854a5d8e406115f5b644f4ad32a47687d7cafb2f954f"
+      "bytes": 4526,
+      "sha256": "9c4b2ef27f507d458426d2301f36a6873dbcd3ac9f74075b1c2ed2703895cfc7"
     },
     {
       "id": "skill-create-tool",
@@ -375,19 +376,21 @@
         },
         {
           "id": "T2",
-          "title": "编写 MCP 详细说明书与入参契约",
+          "title": "编写 MCP 详细说明书与入参契约草案（此步仅起草，严禁直接入库）",
           "allow_entry": true,
           "step_count": 1,
           "tools": [
-            "create_tool"
+            "list_skills"
           ]
         },
         {
           "id": "T3",
-          "title": "注册生效并验证装配就绪",
+          "title": "用户确认后正式注册入库并巡检生效（严禁跳过确认直接入库）",
           "allow_entry": false,
           "step_count": 1,
           "tools": [
+            "inquiry_user",
+            "create_tool",
             "list_skills"
           ]
         }
@@ -401,8 +404,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_tool.pcs",
-      "bytes": 2729,
-      "sha256": "3a5bdb07c1b0728decbb433c9c5d5a53c10c446a9736306add9d2774057ca1f6"
+      "bytes": 3581,
+      "sha256": "73bca1bfa4c2f764e4ff14d1e98c248d7a4fed96d5888f6adb27596486ce76aa"
     },
     {
       "id": "skill-ecommerce-viral",
@@ -413,6 +416,9 @@
       "triggers": [
         "带货",
         "视频带货",
+        "商业广告",
+        "广告剧本",
+        "设计剧本",
         "拉片",
         "爆款分析",
         "拆片",
@@ -445,7 +451,8 @@
             "run_bash",
             "inspect_frames",
             "ws_write_file",
-            "canvas_draw"
+            "canvas_draw",
+            "inquiry_user"
           ]
         },
         {
@@ -512,8 +519,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 41059,
-      "sha256": "c368a006c5a6d5a4c0530063f01b1f722823449452bd3ec9f6d6dab56c48f2ff"
+      "bytes": 43363,
+      "sha256": "41f9781bb00e66c0409b6bf8b70511c56106fd48acd6ecbb5a83f91559486f71"
     },
     {
       "id": "skill-model-onboarding",
@@ -579,7 +586,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
       "bytes": 11400,
-      "sha256": "86c83411165cf83e43d56587b2b7cf45645c872f710e5f2241741739f920f0d2"
+      "sha256": "f7366d87a30ce97097f21eeb51b3a3518c5c9b969fbc271819a88eb8bed74342"
     },
     {
       "id": "skill-script-to-storyboard",
@@ -665,7 +672,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
       "bytes": 61146,
-      "sha256": "a6fc9c4e0edd4bc0dfe1df8ba7018dcce841099b61c0a8325f88913f278ced90"
+      "sha256": "573e39b8671d56b76a2850afdb630c2f0275eecb8cd055e24c3ca82325a329b8"
     },
     {
       "id": "skill-world-asset-studio",
@@ -679,6 +686,14 @@
         "角色设定图",
         "角色三视图",
         "三视图",
+        "定妆",
+        "角色定妆",
+        "人物定妆",
+        "出五官",
+        "提取五官",
+        "五官定妆",
+        "融合五官",
+        "建角色",
         "场景空景",
         "场景概念图",
         "道具设定图",
@@ -715,7 +730,7 @@
         },
         {
           "id": "T3",
-          "title": "资产清单确认卡片与无限画布分组同步",
+          "title": "资产提示词草案确认与画布同步（未出图前绝不提前入库）",
           "allow_entry": true,
           "step_count": 1,
           "tools": [
@@ -726,17 +741,18 @@
         },
         {
           "id": "T4",
-          "title": "回填世界资产预设库与成图质检交付",
+          "title": "生成预览、视觉质检与「用户明确确认后入库」（硬门控）",
           "allow_entry": true,
           "step_count": 2,
           "tools": [
             "generate_image",
             "generate_audio",
-            "world_preset_manage",
-            "ws_read_file",
             "inspect_frames",
-            "update_plan",
-            "render_show_view"
+            "render_show_view",
+            "ws_read_file",
+            "inquiry_user",
+            "world_preset_manage",
+            "update_plan"
           ]
         }
       ],
@@ -757,8 +773,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_asset_studio.pcs",
-      "bytes": 19321,
-      "sha256": "61c46254c2f6282c0610dd6915aee094dc19edeadf56136c774c3bb22a275ea0"
+      "bytes": 26501,
+      "sha256": "af7be82780d6c13d029dbbe64752fc6bd244027d73a28c58c4fa9d7971389efc"
     },
     {
       "id": "skill-world-language-engine",
@@ -806,7 +822,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
-      "sha256": "bcf701327ed73a3e62b428eab05f2ecdb4a02d3123db0050e43a4f906b6c787b"
+      "sha256": "2ad1c3b595e30c61128891877b9b5e857b392955edf1c2e71a3fa3d8dc4312a1"
     }
   ]
 }

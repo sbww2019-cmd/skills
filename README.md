@@ -6,7 +6,7 @@
 
 | Skill ID | 名称 | 加密文件 | 简介 |
 | :--- | :--- | :--- | :--- |
-| `skill-commercial-video-studio` | OPC 商业视频产能总控分流 Skill（Switch） | [`skills/commercial_video_studio.pcs`](./skills/commercial_video_studio.pcs) | 标准 Skill V2 流程：T1 盘点切镜与多视图（可从 T2/T3 直达跳过前步）→ T2 按档位分流执行（仅小步局部回流）→ T3 终检超分与 4 文件交付。 |
+| `skill-commercial-video-studio` | 商业成片1:1复刻与换品替换（换衣｜换鞋｜换商品） | [`skills/commercial_video_studio.pcs`](./skills/commercial_video_studio.pcs) | 仅用于「已有参考成片」的1:1复刻与定向替换（换衣/换鞋/换商品/换人/多人同装/超分4文件交付）；若用户要从零策划商业广告或带货小剧场剧本，请直接交由 skill-ecommerce-viral 处理。 |
 | `skill-account-positioning` | 账号定位、对标二分法与30天变现路径架构师 | [`skills/skill_account_positioning.pcs`](./skills/skill_account_positioning.pcs) | 全行业通用的短视频账号顶层定位与对标破局 Skill：T1盘点底牌＋调用 benchmark_account 抓取对标抖音/短视频账号数据、用户评论与最近N天最爆Top K视频批量拉片 → T2「二分法」拆解对标账号瓶颈×我的无瓶颈超车矩阵＋直接卖货/IP接商单/双轨路径抉择 → T3商业定位6问×精准人群切片×三差护城河＋毒舌定位审校 → T4落盘1个月（30天）完整作战方案（含1~2周没起来强制熔断换赛道预案），无缝串联资产定妆与商业小剧场出片。 |
 | `skill-chanmama-connector` | 蝉妈妈连接器与目录数据智能解析专家 | [`skills/skill_chanmama_connector.pcs`](./skills/skill_chanmama_connector.pcs) | 自适应解析任意目录结构的视频素材库、评论文件与蝉妈妈/第三方导出数据（Excel/CSV/JSON/纯视频文件夹均可）：T1全自动测绘目录结构（不限定平台账号或蝉妈妈表格）→ T2多源接入（纯本地视频目录 / 蝉妈妈导出包 / 合规数据接口）→ T3自动化聚合数据并联动 benchmark_account 一次抽干10维终身复用 video_dna → T4输出标准情报包无缝交接账号定位与二分法破局。 |
 | `skill-create-skill` | 创建标准 Skill 流程（create_skill） | [`skills/skill_create_skill.pcs`](./skills/skill_create_skill.pcs) | 按 Skill V2 标准化协议引导并创建可落盘的新 Skill：支持大步骤 T1/T2/T3、allow_entry 跳过入口、小步回流、Tool/MCP 声明、子 Skill 调用与依赖巡检。 |
