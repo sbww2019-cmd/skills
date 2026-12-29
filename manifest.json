@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-29T20:55:18+08:00",
+  "updated_at": "2026-12-29T21:31:35+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 12,
   "skills": [
@@ -402,35 +402,17 @@
       "sha256": "22841152000336478037b7bea7cd50a0ac6ea17537c0ebf948853aa588309783"
     },
     {
+      "bytes": 20169,
+      "called_skills": [],
+      "category": "studio",
+      "file": "skills/skill_ecommerce_viral.pcs",
+      "format": "PCS1-AES-256-GCM",
       "id": "skill-ecommerce-viral",
       "name": "商业带货小剧场与爆款剧本工坊",
-      "category": "studio",
+      "protected": true,
       "protocol": "project-c.skill/v2",
-      "summary": "全品类商业带货小剧场与通用全片爆款工坊：内置 67 条抖音实盘全片库（13 大变现模型 A-M）与 48 颗通用 5s-30s 爆裂戏剧灵感积木（融合周星驰功夫、武林外传、陈翔六点半与表里反差潜台词）。每一步均设 150 分显性控制点，渐进式按需读取阶段指南，零入侵卡片交互。",
-      "triggers": [
-        "带货",
-        "视频带货",
-        "商业广告",
-        "广告剧本",
-        "设计剧本",
-        "拉片",
-        "爆款分析",
-        "拆片",
-        "商业小剧场",
-        "2D动画带货",
-        "3D动画带货",
-        "真人小剧场",
-        "动画小剧场",
-        "带货小剧场",
-        "喜剧带货",
-        "种草短片",
-        "挂车",
-        "复刻带货",
-        "违禁词",
-        "抖音脚本",
-        "去AI味",
-        "带货剧本"
-      ],
+      "required_tools": null,
+      "sha256": "7123302e7607d17ede4d94eaf2c82e48a596acfcbbd40e001f11a91d33140275",
       "stages": [
         {
           "id": "T1",
@@ -457,13 +439,31 @@
           "step_count": 0
         }
       ],
-      "required_tools": [],
-      "called_skills": [],
-      "protected": true,
-      "format": "PCS1-AES-256-GCM",
-      "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 19208,
-      "sha256": "911bb533bfa057cb09b9fd6d15f73a489eb3adffa2a4ffd763de1831c8bc3bdd"
+      "summary": "全品类商业带货小剧场与爆款剧本工坊：内置 67 条抖音实盘全片库（13 大变现模型 A-M）、48 颗跨年代 5s-30s 爆裂戏剧积木与 192 条全情绪贴吧/抖音弹幕触发库。践行「单点小切口 ＋ 物理权衡选择权缺点 ＋ 场景细分连带 ＋ 先定弹幕倒推名场面 ＋ 5 步多轮门控 × 4 专家发散圆桌总编反复改稿」150 分工业闭环。",
+      "triggers": [
+        "带货",
+        "视频带货",
+        "商业广告",
+        "广告剧本",
+        "设计剧本",
+        "拉片",
+        "爆款分析",
+        "拆片",
+        "商业小剧场",
+        "2D动画带货",
+        "3D动画带货",
+        "真人小剧场",
+        "动画小剧场",
+        "带货小剧场",
+        "喜剧带货",
+        "种草短片",
+        "挂车",
+        "复刻带货",
+        "违禁词",
+        "抖音脚本",
+        "去AI味",
+        "带货剧本"
+      ]
     },
     {
       "id": "skill-model-onboarding",
