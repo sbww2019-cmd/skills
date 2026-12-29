@@ -2,7 +2,7 @@
 
 > **安全说明**：本仓库提供可供下载分发的 DeYao 商业 Skill 加密包（`.pcs`，`PCS1 / PCS2 · AES-256-GCM` 完整性校验密文，其中 `PCS2` 对应 `deyao-skill-pkg/v1` 动态可执行代码套件），**仅 DeYao 桌面客户端可识别并在内存中安全解密执行**，不含任何明文提示词与脚本源码。
 
-## 收录 Skill 清单（共 10 个）
+## 收录 Skill 清单（共 11 个）
 
 | Skill ID | 名称 | 封装格式 | 加密文件 | 简介 |
 | :--- | :--- | :--- | :--- | :--- |
@@ -13,6 +13,7 @@
 | `skill-create-tool` | 创建标准 Tool 与 MCP 说明流程（create_tool） | `PCS1-AES-256-GCM` | [`skills/skill_create_tool.pcs`](./skills/skill_create_tool.pcs) | 创建并注册新的原子或组合 Tool（支持 Tool 调用 Tool、本地/HTTP 图标 icon 配置及独立 MCP 详细使用说明书），落盘后立即可被 Skill 装配与巡检。 |
 | `skill-ecommerce-viral` | 商业带货小剧场与爆款剧本工坊 | `PCS1-AES-256-GCM` | [`skills/skill_ecommerce_viral.pcs`](./skills/skill_ecommerce_viral.pcs) | 全品类商业带货小剧场（2D动画｜3D动画｜真人）创作流程：先定清卖点与人群，再出3套不同路子的创意对比，拍板后按标准短剧格式写出逻辑严密、口语自然、前3秒抓人、看完想下单的纯净剧本，并附审片修改记录与剪辑建议。 |
 | `skill-model-onboarding` | 模型渠道自动录入与插件适配专家 | `PCS1-AES-256-GCM` | [`skills/skill_model_onboarding.pcs`](./skills/skill_model_onboarding.pcs) | 根据用户提供的 API 文档网址、curl 或参数说明，自动抓取真实文档、按 deyao-adapter/v1 规范编写 ESM 插件脚本、跑通语法与连通性校验并一键录入模型渠道（文本/图片/视频/音频全支持）。 |
+| `skill-script-refiner` | 剧本精修大师 | `PCS2-AES-256-GCM` | [`skills/skill_script_refiner.pcs`](./skills/skill_script_refiner.pcs) | 基于 deyao-skill-pkg/v1 动态套件打造的工业级剧本精修流水线：通过结构化剧本 IR、黄金 3 秒 A/B/C 钩子 PK、0.05 秒确定性硬检、R1~R3 分权外科手术精修与 R4 独立毒舌总监 150 分盲审打回，把任何初稿打磨成可直接接力「剧本转分镜」的爆款可拍终稿。 |
 | `skill-script-to-storyboard` | 剧本转分镜 | `PCS2-AES-256-GCM` | [`skills/skill_script_to_storyboard.pcs`](./skills/skill_script_to_storyboard.pcs) | 基于 deyao-skill-pkg/v1 动态套件封装的完整 4 阶段 IR 电影分镜导演引擎（私有 16 篇导演秘籍与 3 份题材/导演配置库随包加密加载），一键产出纯净 ①～⑦ 分组分镜终稿并通过内置 JS 审计引擎 0 错误验收。 |
 | `skill-world-asset-studio` | 世界资产设计与生成总监套件（角色 / 场景 / 道具 / 音色） | `PCS1-AES-256-GCM` | [`skills/skill_world_asset_studio.pcs`](./skills/skill_world_asset_studio.pcs) | 移植自工业级短剧美术资产体系：T1 盘点剧本与现有世界资产预设并定画风 → T2 按角色三格空手/场景双重空景与空间路由/道具单体禁人手/音色封面四大铁律编译规范提示词 → T3 确认卡片与画布归组 → T4 写入世界资产预设库并验图交付。 |
 | `skill-world-language-engine` | 世界语言引擎（Agent 沟通与群聊反应调度） | `PCS1-AES-256-GCM` | [`skills/skill_world_language_engine.pcs`](./skills/skill_world_language_engine.pcs) | 用户与 Agent 交流及群聊协作的底层语言引擎：分析每个 Agent 员工的性格、语言、工作模式与挂载 Skill，决策谁应回应、如何回应以及呈现哪种 show_view 视图。 |

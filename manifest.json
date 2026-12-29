@@ -1,9 +1,9 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-29T10:01:09+08:00",
+  "updated_at": "2026-12-29T10:59:29+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
-  "count": 10,
+  "count": 11,
   "skills": [
     {
       "id": "skill-commercial-video-studio",
@@ -76,7 +76,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/commercial_video_studio.pcs",
       "bytes": 5611,
-      "sha256": "51d23724214bc1ae8cc97baae35c8ed0a066cb676786cd6c59f3838db652a59b"
+      "sha256": "eabcbbece8aa63e2ad92b0490c3588a8e680e9c9a6bbcc001431e4b683288d9b"
     },
     {
       "id": "skill-account-positioning",
@@ -186,7 +186,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
       "bytes": 20811,
-      "sha256": "3c027c419d27c3866b0456fa9fab0feadc7764b3eaad960ecdbe12f9f473cddf"
+      "sha256": "9d7fcc8806dc01a7e7da2b7ef66202d15b581371616ef5257e4c63caa74099be"
     },
     {
       "id": "skill-chanmama-connector",
@@ -280,7 +280,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_chanmama_connector.pcs",
       "bytes": 12698,
-      "sha256": "31b554cb286b744199e43ac8ae7286e1642704a6d2d7a877ba92f2bbe8398976"
+      "sha256": "16ce17c914bc75f50ebcdc64b288d39da5a584146290d083b560efef393ad792"
     },
     {
       "id": "skill-create-skill",
@@ -341,7 +341,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_skill.pcs",
       "bytes": 9679,
-      "sha256": "d43a21c96316dca3b2b0750ffd32c43f5ec43a9c0b4653043e7fffaa50179909"
+      "sha256": "39ac2b89545273ee38bc5bc30b4e5f94629c63612a4f54bd182cc19e528eb3b9"
     },
     {
       "id": "skill-create-tool",
@@ -399,7 +399,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_tool.pcs",
       "bytes": 3581,
-      "sha256": "bdbfaa00896517c19b9b6a4fc7858d88c69eb0dbbda58f410a73e49e9543de4d"
+      "sha256": "eaf65237f4ce53dbf40aa3dde1b51374d2ad1e98b7b41015c37eab41bbea72e9"
     },
     {
       "id": "skill-ecommerce-viral",
@@ -446,7 +446,7 @@
         },
         {
           "id": "T3",
-          "title": "写纯净剧本 + 4 视角自审精修与剪辑建议（等用户定稿）",
+          "title": "写纯净剧本初稿 + 联动 150 分剧本精修大师（等用户定稿）",
           "allow_entry": true,
           "step_count": 0
         },
@@ -462,8 +462,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 17167,
-      "sha256": "975849840ce4dabda94d561061a5f52a710028e81ca90096224bc4e91a3c1015"
+      "bytes": 16958,
+      "sha256": "28eb1880ec9d3d27e152a08c44a779df2a6e85d0fb7233601ec11af680fe8795"
     },
     {
       "id": "skill-model-onboarding",
@@ -532,7 +532,78 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
       "bytes": 12396,
-      "sha256": "250aede880174541b444316e16163a00743e8bb73af3d778d1dee66c04b56fae"
+      "sha256": "2bd12c61ee4a3637056f0d95bbe3e8a52041061753c78397cc3427a5c1309c41"
+    },
+    {
+      "id": "skill-script-refiner",
+      "name": "剧本精修大师",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "基于 deyao-skill-pkg/v1 动态套件打造的工业级剧本精修流水线：通过结构化剧本 IR、黄金 3 秒 A/B/C 钩子 PK、0.05 秒确定性硬检、R1~R3 分权外科手术精修与 R4 独立毒舌总监 150 分盲审打回，把任何初稿打磨成可直接接力「剧本转分镜」的爆款可拍终稿。",
+      "triggers": [
+        "精修剧本",
+        "剧本精修",
+        "改剧本",
+        "优化剧本",
+        "剧本打磨",
+        "审剧本",
+        "剧本质检",
+        "提升剧本",
+        "剧本150分"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "核对初稿路径、题材模式与精修诉求",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T2",
+          "title": "执行完整 150 分剧本 IR 精修管线",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T3",
+          "title": "终稿确定性硬检复核",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T4",
+          "title": "挂入画布并交付（支持一键接力「剧本转分镜」）",
+          "allow_entry": true,
+          "step_count": 0
+        }
+      ],
+      "required_tools": [],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS2-AES-256-GCM",
+      "file": "skills/skill_script_refiner.pcs",
+      "bytes": 75679,
+      "sha256": "9be4ec1caf1f5ed16a7cf078bef1119d4d140397654695c4fc9c829d254be813",
+      "package_schema": "deyao-skill-pkg/v1",
+      "package_permissions": [
+        "ws:read",
+        "ws:write",
+        "assets:read",
+        "llm:chat",
+        "ui:progress"
+      ],
+      "package_tools": [
+        {
+          "name": "script_refine_pipeline",
+          "label": "执行150分剧本IR精修管线",
+          "runtime": "js:runtime/refine.mjs"
+        },
+        {
+          "name": "script_audit",
+          "label": "剧本确定性硬检审计",
+          "runtime": "js:runtime/audit.mjs"
+        }
+      ]
     },
     {
       "id": "skill-script-to-storyboard",
@@ -584,7 +655,7 @@
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
       "bytes": 243195,
-      "sha256": "aa557c718dbfc3e89ab6f08f339b3f9afcbeda6bc39d33b7c827539fea76c77f",
+      "sha256": "e815dae43ac39fce6bcddf5b63bf8fefd6443d10cfff12a9a030f39b7858e702",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
@@ -706,7 +777,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_asset_studio.pcs",
       "bytes": 26501,
-      "sha256": "943b5d9c75807ab039c696e97ccada65c6a0aa0ac9849a37c3b56a5772692d1d"
+      "sha256": "ed9713538455f590795edfeaf8cda5e397d39c5fee6967fca8415c115a7cc1e1"
     },
     {
       "id": "skill-world-language-engine",
@@ -754,7 +825,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
-      "sha256": "93bb948747a32f93ae8ac7ae81c8d0c41b716ddb32d6302b700c3f6b5486742b"
+      "sha256": "c7975d14e28559bf87e2a9cbddf8b94589b2d981043ac55d738b8fd07f420949"
     }
   ]
 }
