@@ -1,9 +1,9 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-29T12:22:13+08:00",
+  "updated_at": "2026-12-29T20:55:18+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
-  "count": 11,
+  "count": 12,
   "skills": [
     {
       "id": "skill-commercial-video-studio",
@@ -406,7 +406,7 @@
       "name": "商业带货小剧场与爆款剧本工坊",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "全品类商业带货小剧场（2D动画｜3D动画｜真人）创作流程：先定清卖点与人群，再出3套不同路子的创意对比，拍板后按标准短剧格式写出逻辑严密、口语自然、前3秒抓人、看完想下单的纯净剧本，并附审片修改记录与剪辑建议。",
+      "summary": "全品类商业带货小剧场与通用全片爆款工坊：内置 67 条抖音实盘全片库（13 大变现模型 A-M）与 48 颗通用 5s-30s 爆裂戏剧灵感积木（融合周星驰功夫、武林外传、陈翔六点半与表里反差潜台词）。每一步均设 150 分显性控制点，渐进式按需读取阶段指南，零入侵卡片交互。",
       "triggers": [
         "带货",
         "视频带货",
@@ -434,25 +434,25 @@
       "stages": [
         {
           "id": "T1",
-          "title": "盘点素材与策略定调",
+          "title": "秒速识图、多片扒骨、德家班选角与反向选年代（控制：信息零瞎编 × 物理咬合防尬）",
           "allow_entry": true,
           "step_count": 0
         },
         {
           "id": "T2",
-          "title": "3 套不同路子的创意对比（等用户拍板）",
+          "title": "3 套高维差异方案 PK（控制：三维不撞车 × 全片入场/场内/出场戏眼）",
           "allow_entry": true,
           "step_count": 0
         },
         {
           "id": "T3",
-          "title": "写纯净剧本初稿 + 联动 150 分剧本精修大师（等用户定稿）",
+          "title": "150 分「5 步门控 × 4 专家发散圆桌 ＋ 总编反复改稿」纯净剧本与自沉淀",
           "allow_entry": true,
           "step_count": 0
         },
         {
           "id": "T4",
-          "title": "接力分镜与出片交付",
+          "title": "两批资产缩略图批审与接力分镜（控制：省算力 × IP 复用 × 高稳出片）",
           "allow_entry": true,
           "step_count": 0
         }
@@ -462,8 +462,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 16958,
-      "sha256": "0ae492e9e23cd8f360a39a6dc02c7d438e2633e9d6608c73586e73d82bc252fa"
+      "bytes": 19208,
+      "sha256": "911bb533bfa057cb09b9fd6d15f73a489eb3adffa2a4ffd763de1831c8bc3bdd"
     },
     {
       "id": "skill-model-onboarding",
@@ -826,6 +826,63 @@
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
       "sha256": "20693bbf093c09f503254f196f3c554a7044e5dbad99f3594f054870e9d548f3"
+    },
+    {
+      "id": "skill-viral-video-remake",
+      "name": "爆款视频逆向拆解与同款复刻（Rea-Video）",
+      "category": "studio",
+      "protocol": "project-c.skill/v2",
+      "summary": "融合开源 rea-video 逆向拆片引擎与 DeYao 原生生成工作流：逐镜定性 11 类底层画面（实拍/AI/数字人/3D/2D/定格/代码动效/录屏/推拉/静帧/影视片段）与 7 类 AI 二次加工，分离后期字幕花字贴纸、人声/BGM/音效 3 轨与用户真实素材，支持魔术/反转高光逐帧拆解、换主体 adapt 物理动作适配改写，并直接调用 DeYao 模型渠道一键复刻同款。",
+      "triggers": [
+        "爆款视频复刻",
+        "爆款复刻",
+        "同款复刻",
+        "复刻这条视频",
+        "视频逆向拆解",
+        "这条视频怎么做的",
+        "是不是AI",
+        "rea-video",
+        "做一条同款",
+        "二创同款",
+        "魔术揭秘",
+        "抓高光",
+        "拆解包装字幕",
+        "分轨拆音效",
+        "怎么拍的"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "环境探针、素材盘点与双引擎全维拆解（CLI 优先 × 纯 FFmpeg 零门槛兜底）",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T2",
+          "title": "看图独立复核、11 类画面定性、包装/声音/真实素材取证与高光揭秘",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T3",
+          "title": "复刻定锚、`adapt` 物理动作适配改写与 DeYao 生成单元编排（人工拍板卡点）",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T4",
+          "title": "DeYao 原生音视频生成、关键秒数抽帧验片与原时间线合片交付",
+          "allow_entry": true,
+          "step_count": 0
+        }
+      ],
+      "required_tools": [],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS1-AES-256-GCM",
+      "file": "skills/skill_viral_video_remake.pcs",
+      "bytes": 22544,
+      "sha256": "89b73f0f38989c8ea6945dc250cdb4a7021c854ebba89c2ceee4213e327652ff"
     }
   ]
 }
