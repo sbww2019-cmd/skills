@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-29T10:59:29+08:00",
+  "updated_at": "2026-12-29T12:22:13+08:00",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 11,
   "skills": [
@@ -76,7 +76,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/commercial_video_studio.pcs",
       "bytes": 5611,
-      "sha256": "eabcbbece8aa63e2ad92b0490c3588a8e680e9c9a6bbcc001431e4b683288d9b"
+      "sha256": "b2777390546966705faf5d18fdf966d29b9a464aa58dc86d82b2d09dded6a818"
     },
     {
       "id": "skill-account-positioning",
@@ -186,7 +186,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
       "bytes": 20811,
-      "sha256": "9d7fcc8806dc01a7e7da2b7ef66202d15b581371616ef5257e4c63caa74099be"
+      "sha256": "42f1f7355051ee73f671ee78927fbfa22a0efe1f0befa42ff2a5148e23a1ddc5"
     },
     {
       "id": "skill-chanmama-connector",
@@ -280,7 +280,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_chanmama_connector.pcs",
       "bytes": 12698,
-      "sha256": "16ce17c914bc75f50ebcdc64b288d39da5a584146290d083b560efef393ad792"
+      "sha256": "0a9c4eb53581ba4aa2e089e0b1462c386b815f0dafb0aeeca190558886b373ed"
     },
     {
       "id": "skill-create-skill",
@@ -341,14 +341,14 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_skill.pcs",
       "bytes": 9679,
-      "sha256": "39ac2b89545273ee38bc5bc30b4e5f94629c63612a4f54bd182cc19e528eb3b9"
+      "sha256": "8297fa5a9073a73714011a1fb54ff72d7423e433d92d9f948a41b0dbd27e78a5"
     },
     {
       "id": "skill-create-tool",
       "name": "创建标准 Tool 与 MCP 说明流程（create_tool）",
       "category": "meta",
       "protocol": "project-c.skill/v2",
-      "summary": "创建并注册新的原子或组合 Tool（支持 Tool 调用 Tool、本地/HTTP 图标 icon 配置及独立 MCP 详细使用说明书），落盘后立即可被 Skill 装配与巡检。",
+      "summary": "创建并注册新的组合编排 Tool（串联已有 Tool + 独立 MCP 详细说明书），落盘至用户数据目录升级不丢失；若需编写独立可执行 JS 代码工具，自动引导改用 create_skill 动态套件协议。",
       "triggers": [
         "创建tool",
         "新建tool",
@@ -398,8 +398,8 @@
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_tool.pcs",
-      "bytes": 3581,
-      "sha256": "eaf65237f4ce53dbf40aa3dde1b51374d2ad1e98b7b41015c37eab41bbea72e9"
+      "bytes": 4815,
+      "sha256": "22841152000336478037b7bea7cd50a0ac6ea17537c0ebf948853aa588309783"
     },
     {
       "id": "skill-ecommerce-viral",
@@ -463,7 +463,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
       "bytes": 16958,
-      "sha256": "28eb1880ec9d3d27e152a08c44a779df2a6e85d0fb7233601ec11af680fe8795"
+      "sha256": "0ae492e9e23cd8f360a39a6dc02c7d438e2633e9d6608c73586e73d82bc252fa"
     },
     {
       "id": "skill-model-onboarding",
@@ -532,7 +532,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
       "bytes": 12396,
-      "sha256": "2bd12c61ee4a3637056f0d95bbe3e8a52041061753c78397cc3427a5c1309c41"
+      "sha256": "a83659d0874725b03bf781bc00d4af1ee5d3a0e5ec71e1b49d5c3532c1844fec"
     },
     {
       "id": "skill-script-refiner",
@@ -583,7 +583,7 @@
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_script_refiner.pcs",
       "bytes": 75679,
-      "sha256": "9be4ec1caf1f5ed16a7cf078bef1119d4d140397654695c4fc9c829d254be813",
+      "sha256": "30497e865c8ceadc8b32e5d78698d4e198ee17151d6903d2c126095f457c55b4",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
@@ -654,8 +654,8 @@
       "protected": true,
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
-      "bytes": 243195,
-      "sha256": "e815dae43ac39fce6bcddf5b63bf8fefd6443d10cfff12a9a030f39b7858e702",
+      "bytes": 243599,
+      "sha256": "4b3f9e967bd7bec0120570c1f72f3de99b4d1181e3c764b8be87168a754c2f35",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
@@ -777,7 +777,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_asset_studio.pcs",
       "bytes": 26501,
-      "sha256": "ed9713538455f590795edfeaf8cda5e397d39c5fee6967fca8415c115a7cc1e1"
+      "sha256": "0fa6dbdd1de906ddb33ba813f4fd28007eb88546b3454edc6e6fd6d915993afa"
     },
     {
       "id": "skill-world-language-engine",
@@ -825,7 +825,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
-      "sha256": "c7975d14e28559bf87e2a9cbddf8b94589b2d981043ac55d738b8fd07f420949"
+      "sha256": "20693bbf093c09f503254f196f3c554a7044e5dbad99f3594f054870e9d548f3"
     }
   ]
 }
