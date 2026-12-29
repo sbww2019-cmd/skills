@@ -1,8 +1,8 @@
 {
-  "schema": "deyao.skills.catalog/v1",
+  "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-28T18:52:05+08:00",
-  "notice": "本仓库所有商业 Skill 均采用 PCS1 (AES-256-GCM) 加密封包，仅支持由 DeYao 桌面端安全解密加载识别，不包含任何明文规则正文。",
+  "updated_at": "2026-12-29T10:01:09+08:00",
+  "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 10,
   "skills": [
     {
@@ -76,7 +76,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/commercial_video_studio.pcs",
       "bytes": 5611,
-      "sha256": "e6990329e8159c4d1f4c2840d951bf56c3485663ae2036302074794e1cf070c5"
+      "sha256": "51d23724214bc1ae8cc97baae35c8ed0a066cb676786cd6c59f3838db652a59b"
     },
     {
       "id": "skill-account-positioning",
@@ -186,7 +186,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
       "bytes": 20811,
-      "sha256": "918ea0f82a9b409397e0e5a2e7710add22b8361c1fd252524bc1554b4f9dbf0c"
+      "sha256": "3c027c419d27c3866b0456fa9fab0feadc7764b3eaad960ecdbe12f9f473cddf"
     },
     {
       "id": "skill-chanmama-connector",
@@ -280,50 +280,47 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_chanmama_connector.pcs",
       "bytes": 12698,
-      "sha256": "86bda16aedb79a6f7ebcf120d2074b87ba49094c0489849528d10f7dd1857720"
+      "sha256": "31b554cb286b744199e43ac8ae7286e1642704a6d2d7a877ba92f2bbe8398976"
     },
     {
       "id": "skill-create-skill",
-      "name": "创建标准 Skill 流程（create_skill）",
+      "name": "创建标准 Skill 套件（create_skill）",
       "category": "meta",
       "protocol": "project-c.skill/v2",
-      "summary": "按 Skill V2 标准化协议引导并创建可落盘的新 Skill：支持大步骤 T1/T2/T3、allow_entry 跳过入口、小步回流、Tool/MCP 声明、子 Skill 调用与依赖巡检。",
+      "summary": "按 Skill V2 与 deyao-skill-pkg/v1 动态套件协议引导并创建可落盘的新 Skill：支持轻量单文件 SKILL.md，也支持自带 manifest.json、私有 prompts/ 与 runtime/*.mjs 可执行代码套件（零硬编码自动注册动态工具，支持一键 PCS2 加密）。",
       "triggers": [
         "创建skill",
         "新建skill",
         "写一个skill",
         "create_skill",
         "做个流程",
-        "编排skill"
+        "编排skill",
+        "做个skill套件",
+        "skill协议"
       ],
       "stages": [
         {
           "id": "T1",
-          "title": "收集流程目标与边界确认",
+          "title": "收集流程目标与形态选型",
           "allow_entry": true,
           "step_count": 2,
           "tools": [
-            "skill_protocol",
             "list_skills",
             "inquiry_user"
           ]
         },
         {
           "id": "T2",
-          "title": "按 V2 协议编排大步骤、小步骤与红线校验",
+          "title": "起草 Skill 草案与脚本（大白话＋专业术语，严禁造词）",
           "allow_entry": true,
           "step_count": 2,
           "tools": [
-            "skill_protocol",
             "list_skills"
-          ],
-          "call_skills": [
-            "skill-create-tool"
           ]
         },
         {
           "id": "T3",
-          "title": "用户确认后正式落盘注册并挂载到画布（严禁跳过确认直接入库）",
+          "title": "用户确认后正式落盘注册并挂载画布（严禁跳过确认直接入库）",
           "allow_entry": false,
           "step_count": 1,
           "tools": [
@@ -334,20 +331,17 @@
         }
       ],
       "required_tools": [
-        "skill_protocol",
         "list_skills",
         "inquiry_user",
         "create_skill",
         "canvas_draw"
       ],
-      "called_skills": [
-        "skill-create-tool"
-      ],
+      "called_skills": [],
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_skill.pcs",
-      "bytes": 4526,
-      "sha256": "69c2a4efdae5d7185df1496026686e13e52c4290146b03ac742e202eab49047a"
+      "bytes": 9679,
+      "sha256": "d43a21c96316dca3b2b0750ffd32c43f5ec43a9c0b4653043e7fffaa50179909"
     },
     {
       "id": "skill-create-tool",
@@ -405,14 +399,14 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_create_tool.pcs",
       "bytes": 3581,
-      "sha256": "e65b7e517b513de5d2a159a44dfb25bada7abf5cd85c0472de1b33efc73caeb3"
+      "sha256": "bdbfaa00896517c19b9b6a4fc7858d88c69eb0dbbda58f410a73e49e9543de4d"
     },
     {
       "id": "skill-ecommerce-viral",
-      "name": "商业小剧场（2D动画｜3D动画｜真人）与爆款拉片工坊",
+      "name": "商业带货小剧场与爆款剧本工坊",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "全品类通用的200分商业带货小剧场（2D动画｜3D动画｜真人）与爆款拉片工坊：T1商业定位6问×四层价值×四知感知定锚与拉片沉淀 → T2砸碎旧广告套路、输出3套高概念正交创意PK（快速抓人＋怼脸强情绪引导＋价格重塑） → T3严格按《标准短剧剧本格式规范》产出纯净剧本＋五方毒舌审片法庭（前3秒炸点/弃坑点/弹幕感去AI味/全类目违禁词/硬逻辑/剪辑建议） → T4无缝接力剧本转分镜、R1~R4精修与画布交付。",
+      "summary": "全品类商业带货小剧场（2D动画｜3D动画｜真人）创作流程：先定清卖点与人群，再出3套不同路子的创意对比，拍板后按标准短剧格式写出逻辑严密、口语自然、前3秒抓人、看完想下单的纯净剧本，并附审片修改记录与剪辑建议。",
       "triggers": [
         "带货",
         "视频带货",
@@ -440,87 +434,36 @@
       "stages": [
         {
           "id": "T1",
-          "title": "入口分流、爆款拉片沉淀与「人群 × 品类 × 介质」定调",
+          "title": "盘点素材与策略定调",
           "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "update_plan",
-            "ws_list_files",
-            "ws_read_file",
-            "world_preset_manage",
-            "run_bash",
-            "inspect_frames",
-            "ws_write_file",
-            "canvas_draw",
-            "inquiry_user"
-          ]
+          "step_count": 0
         },
         {
           "id": "T2",
-          "title": "3 套 200 分高概念正交创意 PK（人工挑单卡点 ①）",
+          "title": "3 套不同路子的创意对比（等用户拍板）",
           "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "ws_write_file",
-            "canvas_draw",
-            "inquiry_user"
-          ]
+          "step_count": 0
         },
         {
           "id": "T3",
-          "title": "标准短剧剧本创作 ＋ 五方毒舌审片法庭（商业生死线卡点 ②）",
+          "title": "写纯净剧本 + 4 视角自审精修与剪辑建议（等用户定稿）",
           "allow_entry": true,
-          "step_count": 2,
-          "tools": [
-            "ws_read_file",
-            "ws_write_file",
-            "canvas_draw",
-            "inquiry_user"
-          ]
+          "step_count": 0
         },
         {
           "id": "T4",
-          "title": "无缝接力分镜编译（R1~R4 精修）＋ 多情绪配音与画布交付",
+          "title": "接力分镜与出片交付",
           "allow_entry": true,
-          "step_count": 2,
-          "tools": [
-            "ws_read_file",
-            "ws_write_file",
-            "world_preset_manage",
-            "generate_audio",
-            "generate_image",
-            "generate_video",
-            "run_bash",
-            "inspect_frames",
-            "canvas_draw"
-          ],
-          "call_skills": [
-            "skill-script-to-storyboard"
-          ]
+          "step_count": 0
         }
       ],
-      "required_tools": [
-        "update_plan",
-        "ws_list_files",
-        "ws_read_file",
-        "world_preset_manage",
-        "run_bash",
-        "inspect_frames",
-        "ws_write_file",
-        "canvas_draw",
-        "inquiry_user",
-        "generate_audio",
-        "generate_image",
-        "generate_video"
-      ],
-      "called_skills": [
-        "skill-script-to-storyboard"
-      ],
+      "required_tools": [],
+      "called_skills": [],
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 43363,
-      "sha256": "cb5c1e930d85c4a9cbbca8a6cc8bf71dc67ffc5fbb5d15f371c6f68bb01129c9"
+      "bytes": 17167,
+      "sha256": "975849840ce4dabda94d561061a5f52a710028e81ca90096224bc4e91a3c1015"
     },
     {
       "id": "skill-model-onboarding",
@@ -589,22 +532,20 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
       "bytes": 12396,
-      "sha256": "8d20c1231aecb512bcb4992f0a3530da8271325a0101b2cf99f90e88264e39d4"
+      "sha256": "250aede880174541b444316e16163a00743e8bb73af3d778d1dee66c04b56fae"
     },
     {
       "id": "skill-script-to-storyboard",
-      "name": "影视短剧剧本转 Seedance 2.5 专业分镜导演套件",
+      "name": "剧本转分镜",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "工业级短剧/影视剧本转 Seedance 2.5 全流程分镜导演套件：T1 资产五维建档与多服装确认＋空间平面图＋三戏眼PK＋前置剧本打磨（删废镜/微表演/8档焦距4档光圈双项方位色温/配音五要素控时） → T2 场景精拍（20组动态布光×实测奇巧机位×3A双视角打斗/喜剧小剧场路由） → T3 四步正交精修（R1物理与实测手感＋句级柔性过滤→R2导演用光去废→R3整集视听闭环→R4独立标杆法官98分闸门回打） → T4 语义断点分组、Seedance 2.5 黄金七段式出片与画布联动。",
+      "summary": "基于 deyao-skill-pkg/v1 动态套件封装的完整 4 阶段 IR 电影分镜导演引擎（私有 16 篇导演秘籍与 3 份题材/导演配置库随包加密加载），一键产出纯净 ①～⑦ 分组分镜终稿并通过内置 JS 审计引擎 0 错误验收。",
       "triggers": [
         "剧本转分镜",
         "转分镜",
         "分镜提示词",
         "短剧分镜",
         "分镜脚本",
-        "Seedance分镜",
-        "seedance2.5",
         "分镜导演",
         "拆镜",
         "剧本分镜",
@@ -614,68 +555,56 @@
       "stages": [
         {
           "id": "T1",
-          "title": "资产五维建档、空间平面图、三戏眼 PK 与前置剧本打磨",
+          "title": "核对剧本、参考图资产与制作参数",
           "allow_entry": true,
-          "step_count": 3,
-          "tools": [
-            "update_plan",
-            "ws_list_files",
-            "ws_read_file",
-            "inspect_frames",
-            "inquiry_user",
-            "ws_write_file"
-          ]
+          "step_count": 0
         },
         {
           "id": "T2",
-          "title": "场景导演 × 摄影指导精拍与专项模式路由",
+          "title": "执行完整 4 阶段 IR 电影分镜管线",
           "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "ws_read_file",
-            "ws_write_file"
-          ]
+          "step_count": 0
         },
         {
           "id": "T3",
-          "title": "四步正交多专家后置精修（R1 → R2 → R3 → R4 · 零互相打架 · 定向回打）",
+          "title": "运行套件内置 JS 审计引擎复核终稿",
           "allow_entry": true,
-          "step_count": 4,
-          "tools": [
-            "ws_read_file",
-            "ws_write_file"
-          ]
+          "step_count": 0
         },
         {
           "id": "T4",
-          "title": "语义断点分组、Seedance 2.5 黄金七段式出片与画布联动",
+          "title": "挂入画布并交付验收",
           "allow_entry": true,
-          "step_count": 2,
-          "tools": [
-            "ws_read_file",
-            "ws_write_file",
-            "update_plan",
-            "render_show_view",
-            "canvas_draw"
-          ]
+          "step_count": 0
         }
       ],
-      "required_tools": [
-        "update_plan",
-        "ws_list_files",
-        "ws_read_file",
-        "inspect_frames",
-        "inquiry_user",
-        "ws_write_file",
-        "render_show_view",
-        "canvas_draw"
-      ],
+      "required_tools": [],
       "called_skills": [],
       "protected": true,
-      "format": "PCS1-AES-256-GCM",
+      "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
-      "bytes": 61146,
-      "sha256": "d05184db2827ddf75f5c2dab1005d5b8295ccb437946590f6f8408db164daac2"
+      "bytes": 243195,
+      "sha256": "aa557c718dbfc3e89ab6f08f339b3f9afcbeda6bc39d33b7c827539fea76c77f",
+      "package_schema": "deyao-skill-pkg/v1",
+      "package_permissions": [
+        "ws:read",
+        "ws:write",
+        "assets:read",
+        "llm:chat",
+        "ui:progress"
+      ],
+      "package_tools": [
+        {
+          "name": "storyboard_pipeline",
+          "label": "执行完整IR分镜管线",
+          "runtime": "native:storyboard_ir"
+        },
+        {
+          "name": "storyboard_audit",
+          "label": "分镜终稿硬检审计",
+          "runtime": "js:runtime/audit.mjs"
+        }
+      ]
     },
     {
       "id": "skill-world-asset-studio",
@@ -777,7 +706,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_asset_studio.pcs",
       "bytes": 26501,
-      "sha256": "579f9d58459671cb25c431bc9ba53559bd34893eccb597c7ceb72ae33403f8c8"
+      "sha256": "943b5d9c75807ab039c696e97ccada65c6a0aa0ac9849a37c3b56a5772692d1d"
     },
     {
       "id": "skill-world-language-engine",
@@ -825,7 +754,7 @@
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_world_language_engine.pcs",
       "bytes": 3246,
-      "sha256": "49c7e05bfffb3aaaa8609dd878332efaf012c830abcfab34e83cb280eb53e48f"
+      "sha256": "93bb948747a32f93ae8ac7ae81c8d0c41b716ddb32d6302b700c3f6b5486742b"
     }
   ]
 }
