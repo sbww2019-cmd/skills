@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-30T10:20:02.638Z",
+  "updated_at": "2026-12-30T11:19:38.530Z",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 12,
   "skills": [
@@ -406,7 +406,7 @@
       "name": "商业带货小剧场与爆款剧本工坊",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "基于 deyao-skill-pkg/v1（PCS2）动态加密套件打造的 150 分商业带货小剧场工坊：内置三大代码强控工具——viral_proposal_forge（交付导演版 A/B 双模式初稿，含竞品对比＋4条执行逻辑＋三专家盲审升维）、viral_script_forge（semi_story/pure_story 双模式 150 分剧本锻造）与 viral_script_audit（0.05s 硬检），随包内置 67 实盘库 / 55 高阶反转积木 / 252 纯剧情非产品弹幕库 / 8 大题材活人对白库。",
+      "summary": "基于 deyao-skill-pkg/v1（PCS2）动态加密套件打造的 150 分商业带货小剧场工坊：内置三大代码强控工具——viral_proposal_forge（交付导演版 A/B 双模式初稿）、viral_script_forge（semi_story/pure_story 双模式 150 分剧本锻造）与 viral_script_audit（0.05s 硬检），随包内置 67 实盘库 / 63 高阶反转、升华与元期待博弈积木 / 270 纯剧情非产品与「不许反转」元弹幕库 / 9 大题材活人对白库。",
       "triggers": [
         "带货",
         "视频带货",
@@ -462,8 +462,8 @@
       "protected": true,
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 620393,
-      "sha256": "9c2e1ab89e310480ad6cc940a6b2c1e20b61b6f38b61a74b4a0ad770d6074ece",
+      "bytes": 656361,
+      "sha256": "579fe1ae21857d05dd469c1180e5e00512cd1498e221e842be9a97c0a3d8a59a",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
