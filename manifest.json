@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-30T05:29:42.233Z",
+  "updated_at": "2026-12-30T05:47:41.579Z",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 12,
   "skills": [
@@ -462,8 +462,8 @@
       "protected": true,
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 496857,
-      "sha256": "19ac43da8ae66c2466dcc52fc2677b193343a2facbd9df7e5dac906ac5246551",
+      "bytes": 500329,
+      "sha256": "06dfc1a9ad223b6c019f20f43071c2292608a8e7c981fda2b6b0b5ef24fc95ee",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
