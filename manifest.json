@@ -1,7 +1,7 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-30T11:31:28+08:00",
+  "updated_at": "2026-12-30T03:49:38.487Z",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
   "count": 12,
   "skills": [
@@ -402,44 +402,11 @@
       "sha256": "22841152000336478037b7bea7cd50a0ac6ea17537c0ebf948853aa588309783"
     },
     {
-      "bytes": 20925,
-      "called_skills": [],
-      "category": "studio",
-      "file": "skills/skill_ecommerce_viral.pcs",
-      "format": "PCS1-AES-256-GCM",
       "id": "skill-ecommerce-viral",
       "name": "商业带货小剧场与爆款剧本工坊",
-      "protected": true,
+      "category": "studio",
       "protocol": "project-c.skill/v2",
-      "required_tools": null,
-      "sha256": "7177b53a69b2ff48de0492f29a9a03a268244330999ae98b2a8bd11caa9df57e",
-      "stages": [
-        {
-          "id": "T1",
-          "title": "秒速识图、多片扒骨、德家班选角与反向选年代（控制：信息零瞎编 × 物理咬合防尬）",
-          "allow_entry": true,
-          "step_count": 0
-        },
-        {
-          "id": "T2",
-          "title": "3 套高维差异方案 PK（控制：三维不撞车 × 全片入场/场内/出场戏眼）",
-          "allow_entry": true,
-          "step_count": 0
-        },
-        {
-          "id": "T3",
-          "title": "150 分「5 步门控 × 4 专家发散圆桌 ＋ 总编反复改稿」纯净剧本与自沉淀",
-          "allow_entry": true,
-          "step_count": 0
-        },
-        {
-          "id": "T4",
-          "title": "两批资产缩略图批审与接力分镜（控制：省算力 × IP 复用 × 高稳出片）",
-          "allow_entry": true,
-          "step_count": 0
-        }
-      ],
-      "summary": "全品类商业带货小剧场与爆款剧本工坊：内置 67 条抖音实盘全片库（13 大变现模型 A-M）、48 颗跨年代 5s-30s 爆裂戏剧积木与 192 条全情绪贴吧/抖音弹幕触发库。践行「单点小切口 ＋ 物理权衡选择权缺点 ＋ 场景细分连带 ＋ 先定弹幕倒推名场面 ＋ 5 步多轮门控 × 4 专家发散圆桌总编反复改稿」150 分工业闭环。",
+      "summary": "基于 deyao-skill-pkg/v1（PCS2）动态加密套件打造的 150 分商业带货小剧场工坊：随包内置 67 条抖音实盘全片库（13 大变现模型）、48 颗跨年代 5s-30s 爆裂戏剧积木与 192 条全情绪贴吧/抖音弹幕靶子库，并由代码强制状态机 viral_script_forge 硬控「单点小切口 ＋ 物理权衡选择权缺点 ＋ 先定弹幕倒推名场面 ＋ 视听语言信息暴露 ＋ 4 专家零历史 100+50 量化重度盲审 × 总编逐行显微镜手术」全闭环，任何模型都无法偷工减料。",
       "triggers": [
         "带货",
         "视频带货",
@@ -463,6 +430,59 @@
         "抖音脚本",
         "去AI味",
         "带货剧本"
+      ],
+      "stages": [
+        {
+          "id": "T1",
+          "title": "秒速识图、多片扒骨、德家班选角与反向选年代",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T2",
+          "title": "3 套高维差异方案 PK",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T3",
+          "title": "执行 `viral_script_forge` 150 分代码硬控流水线与确定性复核",
+          "allow_entry": true,
+          "step_count": 0
+        },
+        {
+          "id": "T4",
+          "title": "两批资产缩略图批审与接力分镜",
+          "allow_entry": true,
+          "step_count": 0
+        }
+      ],
+      "required_tools": [],
+      "called_skills": [],
+      "protected": true,
+      "format": "PCS2-AES-256-GCM",
+      "file": "skills/skill_ecommerce_viral.pcs",
+      "bytes": 445461,
+      "sha256": "5803a1cd2e6a68be58ae68e6536199d8f113a97dfe5732f5be3d8687a1ef937e",
+      "package_schema": "deyao-skill-pkg/v1",
+      "package_permissions": [
+        "ws:read",
+        "ws:write",
+        "assets:read",
+        "llm:chat",
+        "ui:progress"
+      ],
+      "package_tools": [
+        {
+          "name": "viral_script_forge",
+          "label": "执行150分商业带货剧本工业锻造管线",
+          "runtime": "js:runtime/forge.mjs"
+        },
+        {
+          "name": "viral_script_audit",
+          "label": "商业带货剧本确定性硬检审计",
+          "runtime": "js:runtime/audit.mjs"
+        }
       ]
     },
     {
