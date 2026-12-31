@@ -1,9 +1,9 @@
 {
   "schema": "deyao.skills.catalog/v2",
   "repository": "https://github.com/sbww2019-cmd/skills",
-  "updated_at": "2026-12-30T11:23:33.862Z",
+  "updated_at": "2026-12-31T09:30:00.447Z",
   "notice": "本仓库所有商业 Skill 均采用 PCS1/PCS2 (AES-256-GCM) 加密封包（PCS2 套件含私有提示词与可执行代码），仅支持由 DeYao 桌面端在内存安全解密识别与动态加载，不包含任何明文源码。",
-  "count": 12,
+  "count": 11,
   "skills": [
     {
       "id": "skill-commercial-video-studio",
@@ -119,9 +119,6 @@
             "inspect_frames",
             "canvas_draw",
             "inquiry_user"
-          ],
-          "call_skills": [
-            "skill-chanmama-connector"
           ]
         },
         {
@@ -178,109 +175,14 @@
         "render_show_view"
       ],
       "called_skills": [
-        "skill-chanmama-connector",
         "skill-world-asset-studio",
         "skill-ecommerce-viral"
       ],
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_account_positioning.pcs",
-      "bytes": 20811,
-      "sha256": "42f1f7355051ee73f671ee78927fbfa22a0efe1f0befa42ff2a5148e23a1ddc5"
-    },
-    {
-      "id": "skill-chanmama-connector",
-      "name": "蝉妈妈连接器与目录数据智能解析专家",
-      "category": "studio",
-      "protocol": "project-c.skill/v2",
-      "summary": "自适应解析任意目录结构的视频素材库、评论文件与蝉妈妈/第三方导出数据（Excel/CSV/JSON/纯视频文件夹均可）：T1全自动测绘目录结构（不限定平台账号或蝉妈妈表格）→ T2多源接入（纯本地视频目录 / 蝉妈妈导出包 / 合规数据接口）→ T3自动化聚合数据并联动 benchmark_account 一次抽干10维终身复用 video_dna → T4输出标准情报包无缝交接账号定位与二分法破局。",
-      "triggers": [
-        "蝉妈妈",
-        "chanmama",
-        "蝉妈妈连接器",
-        "蝉妈妈数据",
-        "分析目录数据",
-        "分析本地视频",
-        "批量拉片",
-        "达人数据",
-        "带货榜单",
-        "导出表格分析",
-        "分析对标目录",
-        "抖音数据表"
-      ],
-      "stages": [
-        {
-          "id": "T1",
-          "title": "目录结构自适应测绘与字段语义自动识别",
-          "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "update_plan",
-            "ws_list_files",
-            "run_bash",
-            "ws_write_file"
-          ]
-        },
-        {
-          "id": "T2",
-          "title": "蝉妈妈连接器双通道数据接入（本地目录优先 × 合规 API 增强）",
-          "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "fetch_url_doc",
-            "ws_read_file",
-            "inquiry_user"
-          ]
-        },
-        {
-          "id": "T3",
-          "title": "多表自动化清洗聚合 ＋ 联动 `benchmark_account` 批量拉片",
-          "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "run_bash",
-            "ws_read_file",
-            "ws_write_file",
-            "benchmark_account",
-            "inspect_frames"
-          ]
-        },
-        {
-          "id": "T4",
-          "title": "交付商业情报总图并无缝接力「二分法定位 × 30 天作战方案」",
-          "allow_entry": true,
-          "step_count": 1,
-          "tools": [
-            "ws_read_file",
-            "render_show_view",
-            "canvas_draw"
-          ],
-          "call_skills": [
-            "skill-account-positioning"
-          ]
-        }
-      ],
-      "required_tools": [
-        "update_plan",
-        "ws_list_files",
-        "run_bash",
-        "ws_write_file",
-        "fetch_url_doc",
-        "ws_read_file",
-        "inquiry_user",
-        "benchmark_account",
-        "inspect_frames",
-        "render_show_view",
-        "canvas_draw"
-      ],
-      "called_skills": [
-        "skill-account-positioning"
-      ],
-      "protected": true,
-      "format": "PCS1-AES-256-GCM",
-      "file": "skills/skill_chanmama_connector.pcs",
-      "bytes": 12698,
-      "sha256": "0a9c4eb53581ba4aa2e089e0b1462c386b815f0dafb0aeeca190558886b373ed"
+      "bytes": 20445,
+      "sha256": "f4b107e03e51f90e814015bdc0161682c52bb53c03e02eb9346bffe1168af002"
     },
     {
       "id": "skill-create-skill",
@@ -406,7 +308,7 @@
       "name": "商业带货小剧场与爆款剧本工坊",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "基于 deyao-skill-pkg/v1（PCS2）动态加密套件打造的 150 分商业带货小剧场工坊：内置三大代码强控工具——viral_proposal_forge（交付导演版 A/B 双模式初稿）、viral_script_forge（semi_story/pure_story 双模式 150 分剧本锻造）与 viral_script_audit（0.05s 硬检），随包内置 67 实盘库 / 63 高阶反转、升华与元期待博弈积木 / 270 纯剧情非产品与「不许反转」元弹幕库 / 9 大题材活人对白库。",
+      "summary": "基于 deyao-skill-pkg/v1（PCS2）动态加密套件打造的 150 分商业带货小剧场工坊：支持「第一类·半故事强卖货（semi_story）」与「第二类·全故事10-18秒极轻带过（pure_story）」双模式；随包内置 67 条抖音实盘全片库、63 颗高阶反转/升华/元期待博弈积木、270 条含纯剧情非带货高频扣屏与「不许反转」元弹幕库及 9 大题材活人对白库，由三大代码状态机（viral_proposal_forge / viral_script_forge / viral_script_audit）硬控从交付导演初稿到 150 分定稿剧本 0 错落盘全闭环。",
       "triggers": [
         "带货",
         "视频带货",
@@ -462,8 +364,8 @@
       "protected": true,
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_ecommerce_viral.pcs",
-      "bytes": 664449,
-      "sha256": "9505811ee851fb6bac36581afbbeecab9b11026979973838a318de5aca69f802",
+      "bytes": 667380,
+      "sha256": "6095b6796969d3e6c65ded50633aa984daafe5b9d4336de12f4128813a7f5d5f",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
@@ -473,6 +375,11 @@
         "ui:progress"
       ],
       "package_tools": [
+        {
+          "name": "viral_proposal_forge",
+          "label": "生成交付导演版A/B双模式策划初稿",
+          "runtime": "js:runtime/proposal.mjs"
+        },
         {
           "name": "viral_script_forge",
           "label": "执行150分商业带货剧本工业锻造管线",
@@ -543,16 +450,22 @@
         }
       ],
       "required_tools": [
-        "list_model_channels",
         "fetch_url_doc",
-        "register_model_channel"
+        "list_model_channels",
+        "register_model_channel",
+        "run_bash",
+        "browser_subagent",
+        "chat_grep",
+        "generate_image",
+        "generate_audio",
+        "generate_video"
       ],
       "called_skills": [],
       "protected": true,
       "format": "PCS1-AES-256-GCM",
       "file": "skills/skill_model_onboarding.pcs",
-      "bytes": 12396,
-      "sha256": "a83659d0874725b03bf781bc00d4af1ee5d3a0e5ec71e1b49d5c3532c1844fec"
+      "bytes": 15584,
+      "sha256": "6e0c6954d172f0dc5500c38d24b22ccc89de4b7ad7d314fad64c8c54bd03657c"
     },
     {
       "id": "skill-script-refiner",
@@ -630,7 +543,7 @@
       "name": "剧本转分镜",
       "category": "studio",
       "protocol": "project-c.skill/v2",
-      "summary": "基于 deyao-skill-pkg/v1 动态套件封装的完整 4 阶段 IR 电影分镜导演引擎（私有 16 篇导演秘籍与 3 份题材/导演配置库随包加密加载），一键产出纯净 ①～⑦ 分组分镜终稿并通过内置 JS 审计引擎 0 错误验收。",
+      "summary": "独立热插拔 deyao-skill-pkg/v1 电影分镜导演插件（内置 V4 八步单职责精修、15 位含周星驰/东方权谋导演库、四档物理隔离战斗路由与 17 项 JS 审计）；开工前深度多维反问并在工作区 storyboard/ 留存结构化 JSON 配置，零污染宿主工作台。",
       "triggers": [
         "剧本转分镜",
         "转分镜",
@@ -646,19 +559,19 @@
       "stages": [
         {
           "id": "T1",
-          "title": "核对剧本、参考图资产与制作参数",
+          "title": "读剧本、查历史 JSON 配置并做多维深度反问访谈",
           "allow_entry": true,
           "step_count": 0
         },
         {
           "id": "T2",
-          "title": "执行完整 4 阶段 IR 电影分镜管线",
+          "title": "执行完整 4 阶段 IR 电影分镜管线（V4 八步精修）",
           "allow_entry": true,
           "step_count": 0
         },
         {
           "id": "T3",
-          "title": "运行套件内置 JS 审计引擎复核终稿",
+          "title": "运行套件内置 JS 审计引擎复核终稿（单镜手改必二次复审）",
           "allow_entry": true,
           "step_count": 0
         },
@@ -674,8 +587,8 @@
       "protected": true,
       "format": "PCS2-AES-256-GCM",
       "file": "skills/skill_script_to_storyboard.pcs",
-      "bytes": 243599,
-      "sha256": "4b3f9e967bd7bec0120570c1f72f3de99b4d1181e3c764b8be87168a754c2f35",
+      "bytes": 433937,
+      "sha256": "170acb6a90c06db3ea652bc2d9fd5f6e2378458d3a2da3c0dd12ab02dd074ef3",
       "package_schema": "deyao-skill-pkg/v1",
       "package_permissions": [
         "ws:read",
